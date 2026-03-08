@@ -7,7 +7,7 @@ import { EVENTS } from "@consts";
 
 // Fetch events and calculate total kilometers
 const events = (await getCollection("events"))
-  .filter(project => !project.data.draft)
+  .filter(project => import.meta.env.PROD ? !project.data.draft : true)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 // Calculate the total kilometers cycled

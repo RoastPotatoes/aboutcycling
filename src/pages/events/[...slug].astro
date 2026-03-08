@@ -12,7 +12,7 @@ import GpxMap from "@components/GpxMap.jsx";
 
 export async function getStaticPaths() {
   const events = (await getCollection("events"))
-    .filter(post => !post.data.draft)
+    .filter(project => import.meta.env.PROD ? !project.data.draft : true)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   return events.map((project) => ({
     params: { slug: project.slug },

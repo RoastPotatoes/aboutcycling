@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "dev:network": "astro dev --host",
+    "new": "node scripts/new-post.js",
+    "new-event": "node scripts/new-event.js",
+    "new-update": "node scripts/new-update.js",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "preview:network": "astro preview --host",
