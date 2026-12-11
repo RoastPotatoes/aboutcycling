@@ -1,7 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const blog = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -12,7 +14,7 @@ const blog = defineCollection({
 });
 
 const bikes = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/bikes" }),
   schema: z.object({
     title: z.string(),
     description: z.string()
@@ -20,7 +22,7 @@ const bikes = defineCollection({
 });
 
 const updates = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/updates" }),
   schema: z.object({
     date: z.coerce.date(),
     title: z.string(),
@@ -31,7 +33,7 @@ const updates = defineCollection({
 
 
 const events = defineCollection({
-  type: "content",
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/events" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

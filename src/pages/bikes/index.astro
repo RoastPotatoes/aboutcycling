@@ -21,7 +21,7 @@ const bikes = await getCollection("bikes");
         {bikes.map(bike => (
           <li class="animate bg-white dark:bg-gray-800 shadow rounded-lg p-6">
             <!-- Bike Link -->
-            <a href={`/bikes/${bike.slug}`} class="block hover:underline">
+            <a href={`/bikes/${bike.id}`} class="block hover:underline">
               <h3 class="font-semibold text-lg text-black dark:text-white">
                 {bike.data.title}
               </h3>
@@ -31,7 +31,7 @@ const bikes = await getCollection("bikes");
             </p>
 
             <!-- View More Link -->
-            <a href={`/bikes/${bike.slug}`} class="text-blue-500 hover:underline">
+            <a href={`/bikes/${bike.id}`} class="text-blue-500 hover:underline">
               View Details
             </a>
           </li>

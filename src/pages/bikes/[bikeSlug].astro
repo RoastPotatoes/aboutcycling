@@ -1,5 +1,5 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
@@ -8,7 +8,7 @@ import FormattedDate from "@components/FormattedDate.astro";
 export async function getStaticPaths() {
   const bikes = await getCollection("bikes");
   return bikes.map(bike => ({
-    params: { bikeSlug: bike.slug },
+    params: { bikeSlug: bike.id },
   }));
 }
 
@@ -16,10 +16,10 @@ const { bikeSlug } = Astro.params;
 
 // Fetch the specific bike data and render the content based on the slug
 const bike = await getCollection("bikes").then(async bikes => {
-  const selectedBike = bikes.find(bike => bike.slug === bikeSlug);
+  const selectedBike = bikes.find(bike => bike.id === bikeSlug);
   if (!selectedBike) throw new Error(`Bike not found: ${bikeSlug}`);
   
-  const { Content } = await selectedBike.render();
+  const { Content } = await render(selectedBike);
   return { ...selectedBike, Content };
 });
 
@@ -31,7 +31,7 @@ const updates = await getCollection("updates").then(async allUpdates => {
 
   return await Promise.all(
     bikeUpdates.map(async update => {
-      const { Content } = await update.render();
+      const { Content } = await render(update);
       return { ...update, Content };
     })
   );
