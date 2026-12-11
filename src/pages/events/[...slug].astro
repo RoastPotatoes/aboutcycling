@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import { type CollectionEntry, getCollection, render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import FormattedDate from "@components/FormattedDate.astro";
@@ -12,17 +12,17 @@ import GpxMap from "@components/GpxMap.jsx";
 
 export async function getStaticPaths() {
   const events = (await getCollection("events"))
-    .filter(post => !post.data.draft)
+    .filter(project => import.meta.env.PROD ? !project.data.draft : true)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   return events.map((project) => ({
-    params: { slug: project.slug },
+    params: { slug: project.id },
     props: project,
   }));
 }
 type Props = CollectionEntry<"events">;
 
 const project = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 ---
 
 <PageLayout title={project.data.title} description={project.data.description}>
